@@ -1,0 +1,6 @@
+  steps:
+  - name: 'bash'
+    args: ['echo', 'I am running in a private pool!']
+    run: |
+        docker build -t gcr.io/${{ secrets.GCP_PROJECT_ID }}/${{ secrets.DOCKER_IMAGE_NAME }}:latest .
+        docker push gcr.io/${{ secrets.GCP_PROJECT_ID }}/${{ secrets.DOCKER_IMAGE_NAME }}:latest
