@@ -1,13 +1,10 @@
 name: Deploy to Cloud Run
 
 env:
-  SERVICE_NAME: next-app-project
+  SERVICE_NAME: next-app-cicdpipeline
 
 on:
   push:
-    branches:
-      - main
-  pull_request:
     branches:
       - main
 
@@ -43,4 +40,4 @@ jobs:
             --image gcr.io/${{ secrets.GCP_PROJECT_ID }}/${{ secrets.DOCKER_IMAGE_NAME }}:latest \
             --platform managed \
             --region us-central1 \
-            --allow-unauthenticated
+            --no-allow-unauthenticated
