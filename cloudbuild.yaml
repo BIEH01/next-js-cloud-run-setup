@@ -4,4 +4,5 @@
   - name: 'gcr.io/cloud-builders/docker'
     args: ['push', 'gcr.io/${{ secrets.GCP_PROJECT_ID }}/${{ secrets.DOCKER_IMAGE_NAME }}:latest']
   - name: Deploy to Cloud Run
-    args: ['gcloud', 'run', 'deploy', 'next-app-cicdpipeline', '--image', 'gcr.io/${{ secrets.GCP_PROJECT_ID }}/${{ secrets.DOCKER_IMAGE_NAME }}:latest', '--platform', 'managed', '--region', 'us-central1', '--allow-unauthenticated']
+    entrypoint: 'gcloud'
+    args: ['run', 'deploy', 'next-app-cicdpipeline', '--image', 'gcr.io/${{ secrets.GCP_PROJECT_ID }}/${{ secrets.DOCKER_IMAGE_NAME }}:latest', '--platform', 'managed', '--region', 'us-central1', '--allow-unauthenticated']
