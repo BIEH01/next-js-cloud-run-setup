@@ -3,11 +3,6 @@
     args: ['build', '-t', 'gcr.io/bihernandez-dev/next-js-cloud-run-setup-cicdpipeline:latest', '.']
   - name: 'gcr.io/cloud-builders/docker'
     args: ['push', 'gcr.io/bihernandez-dev/next-js-cloud-run-setup-cicdpipeline:latest']
-  - name: 'gcr.io/cloud-builders/docker'
-    script: |
-      #!/bin/bash
-      gcloud run deploy next-app-cicdpipeline \
-          --image gcr.io/bihernandez-dev/next-js-cloud-run-setup-cicdpipeline:latest \
-          --platform managed \
-          --region us-central1 \
-          --allow-unauthenticated
+  - name: 'gcr.io/cloud-builders/gcloud'
+    entrypoint: 'gcloud'
+    args: ['run', 'deploy', 'next-app-cicdpipeline', '--image', 'gcr.io/bihernandez-dev/next-js-cloud-run-setup-cicdpipeline:latest', '--platform', 'managed', '--region', 'us-central1', '--allow-unauthenticated']

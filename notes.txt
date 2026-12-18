@@ -15,3 +15,10 @@
           --platform managed \
           --region us-central1 \
           --allow-unauthenticated
+
+  steps:
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['build', '-t', 'gcr.io/bihernandez-dev/next-js-cloud-run-setup-cicdpipeline:latest', '.']
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', 'gcr.io/bihernandez-dev/next-js-cloud-run-setup-cicdpipeline:latest']
+  - name: 'gcr.io/cloud-builders/gcloud'
