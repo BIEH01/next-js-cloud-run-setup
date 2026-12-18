@@ -7,7 +7,7 @@ export default function Home() {
       <div className={styles.description}>
         <p>
           Removed logo
-          <code className={styles.code}>src/app/page.tsx</code>
+          {/* <code className={styles.code}>src/app/page.tsx</code> */}
         </p>
       </div>
 
