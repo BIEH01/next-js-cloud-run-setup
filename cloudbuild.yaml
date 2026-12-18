@@ -1,0 +1,6 @@
+steps:
+- name: 'bash'
+  args: ['echo', 'I am running in a private pool!']
+options:
+  pool:
+    name: 'projects/bihernandez-dev/locations/us-central1/workerPools/next-js-cloud-run-setup-cicdpipeline-private-pool'

@@ -42,6 +42,3 @@ jobs:
             --platform managed \
             --region us-central1 \
             --allow-unauthenticated
-    options:
-      pool:
-        name: 'projects/bihernandez-dev/locations/us-central1/workerPools/next-js-cloud-run-setup-cicdpipeline-private-pool'
