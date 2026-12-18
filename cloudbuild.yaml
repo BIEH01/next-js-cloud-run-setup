@@ -1,8 +1,8 @@
   steps:
   - name: 'gcr.io/cloud-builders/docker'
-    args: ['build', '-t', 'gcr.io/${{ secrets.GCP_PROJECT_ID }}/${{ secrets.DOCKER_IMAGE_NAME }}:latest', '.']
+    args: ['build', '-t', 'gcr.io/bihernandez-dev/next-js-cloud-run-setup-cicdpipeline:latest', '.']
   - name: 'gcr.io/cloud-builders/docker'
-    args: ['push', 'gcr.io/${{ secrets.GCP_PROJECT_ID }}/${{ secrets.DOCKER_IMAGE_NAME }}:latest']
+    args: ['push', 'gcr.io/bihernandez-dev/next-js-cloud-run-setup-cicdpipeline:latest']
   - name: 'gcr.io/cloud-builders/docker'
     entrypoint: 'gcloud'
-    args: ['run', 'deploy', 'next-app-cicdpipeline', '--image', 'gcr.io/${{ secrets.GCP_PROJECT_ID }}/${{ secrets.DOCKER_IMAGE_NAME }}:latest', '--platform', 'managed', '--region', 'us-central1', '--allow-unauthenticated']
+    args: ['run', 'deploy', 'next-app-cicdpipeline', '--image', 'gcr.io/bihernandez-dev/next-js-cloud-run-setup-cicdpipeline:latest', '--platform', 'managed', '--region', 'us-central1', '--allow-unauthenticated']
