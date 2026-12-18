@@ -13,9 +13,6 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - name: 'bash'
-      args: ['echo', 'I am running in a private pool!']
-
     - name: Checkout repository
       uses: actions/checkout@v2
 
